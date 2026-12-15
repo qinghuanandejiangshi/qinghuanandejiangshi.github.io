@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaw 小白使用说明</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primary: #e05555;
+  --primary-light: #f87171;
+  --primary-bg: #fff5f5;
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --border: #e8eaed;
+  --text: #1a1a2e;
+  --text-muted: #6b7280;
+  --text-light: #9ca3af;
+  --code-bg: #1e1e2e;
+  --code-text: #cdd6f4;
+  --green: #10b981;
+  --blue: #3b82f6;
+  --orange: #f59e0b;
+  --purple: #8b5cf6;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.sidebar-header {
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  background: var(--primary);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.sidebar-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.sidebar-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.nav-section {
+  padding: 12px 8px 4px;
+}
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-light);
+  padding: 0 8px;
+  margin-bottom: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+
+.nav-icon { font-size: 14px; width: 18px; text-align: center; }
+
+/* Main */
+.main {
+  margin-left: 240px;
+  flex: 1;
+  padding: 32px 40px;
+  max-width: calc(100vw - 240px);
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #fff5f5 0%, #fef2f2 50%, #fff0f0 100%);
+  border: 1px solid #fecaca;
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '🦞';
+  position: absolute;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 64px;
+  opacity: 0.15;
+}
+
+.hero h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+.hero p {
+  color: #6b7280;
+  font-size: 14px;
+  max-width: 480px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--primary);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+/* Section */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Feature cards */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.feature-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  transition: all 0.15s;
+}
+
+.feature-card:hover {
+  border-color: var(--primary-light);
+  box-shadow: 0 2px 8px rgba(224,85,85,0.08);
+}
+
+.feature-card-icon {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.feature-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.feature-card-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Info blocks */
+.info-block {
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-size: 13px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.info-block.tip { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+.info-block.warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+.info-block.info { background: #eff6ff; border: 1px solid #93c5fd; color: #1e40af; }
+.info-block.danger { background: #fff5f5; border: 1px solid #fca5a5; color: #991b1b; }
+
+/* Code block */
+.code-block {
+  background: var(--code-bg);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+
+.code-block code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--code-text);
+  line-height: 1.8;
+}
+
+.code-block .comment { color: #6272a4; }
+.code-block .key { color: #cba6f7; }
+.code-block .val { color: #a6e3a1; }
+.code-block .str { color: #f9e2af; }
+
+/* Steps */
+.steps { counter-reset: step; }
+.step {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  counter-increment: step;
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-content {}
+.step-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.step-desc { color: var(--text-muted); font-size: 13px; }
+
+/* Table */
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: var(--bg); padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid var(--border); }
+td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg); }
+
+/* Provider pills */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid;
+}
+
+.pill-green { background: #f0fdf4; border-color: #86efac; color: #166534; }
+.pill-blue { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+.pill-purple { background: #f5f3ff; border-color: #c4b5fd; color: #6d28d9; }
+.pill-orange { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+.pill-red { background: #fff5f5; border-color: #fca5a5; color: #991b1b; }
+
+h2 { font-size: 18px; font-weight: 700; margin: 24px 0 12px; }
+h3 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+p { color: var(--text-muted); font-size: 13px; margin-bottom: 8px; }
+ul, ol { padding-left: 20px; color: var(--text-muted); font-size: 13px; }
+li { margin-bottom: 4px; }
+strong { color: var(--text); }
+
+.tag {
+  display: inline-block;
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- Sidebar -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">🦞</div>
+    <div>
+      <div class="sidebar-title">OpenClaw</div>
+      <div class="sidebar-sub">小白使用指南</div>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">快速开始</div>
+    <div class="nav-item active" onclick="goto('intro')"><span class="nav-icon">🏠</span>什么是 OpenClaw</div>
+    <div class="nav-item" onclick="goto('apikey')"><span class="nav-icon">🔑</span>配置 API Key（必读）</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">控制面板</div>
+    <div class="nav-item" onclick="goto('overview')"><span class="nav-icon">📊</span>概览</div>
+    <div class="nav-item" onclick="goto('channels')"><span class="nav-icon">📡</span>频道</div>
+    <div class="nav-item" onclick="goto('instances')"><span class="nav-icon">⚡</span>实例</div>
+    <div class="nav-item" onclick="goto('sessions')"><span class="nav-icon">💬</span>会话</div>
+    <div class="nav-item" onclick="goto('usage')"><span class="nav-icon">📈</span>使用情况</div>
+    <div class="nav-item" onclick="goto('cron')"><span class="nav-icon">⏰</span>定时任务</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">代理模块</div>
+    <div class="nav-item" onclick="goto('agents')"><span class="nav-icon">🤖</span>代理</div>
+    <div class="nav-item" onclick="goto('skills')"><span class="nav-icon">⚙️</span>技能</div>
+    <div class="nav-item" onclick="goto('nodes')"><span class="nav-icon">🔐</span>节点</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">设置</div>
+    <div class="nav-item" onclick="goto('config')"><span class="nav-icon">🛠️</span>配置</div>
+    <div class="nav-item" onclick="goto('comm')"><span class="nav-icon">📨</span>通信</div>
+    <div class="nav-item" onclick="goto('appearance')"><span class="nav-icon">🎨</span>外观与设置</div>
+    <div class="nav-item" onclick="goto('auto')"><span class="nav-icon">🔄</span>自动化</div>
+    <div class="nav-item" onclick="goto('infra')"><span class="nav-icon">🏗️</span>基础设施 / AI与代理</div>
+  </div>
+</nav>
+
+<!-- Main -->
+<main class="main">
+
+<!-- INTRO -->
+<div class="page active" id="page-intro">
+  <div class="hero">
+    <div class="badge">🦞 开源 AI 代理框架</div>
+    <h1>OpenClaw 是什么？</h1>
+    <p>一个运行在你自己服务器/电脑上的 AI 自动化助手，可以通过 微信、Telegram、WhatsApp、Discord 等聊天 App 控制它帮你干活。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🧠 核心能力一览</div>
+    <div class="section-desc">OpenClaw = 你的 AI 员工，24小时在线，配置好就自动运转</div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">💬</div>
+        <div class="feature-card-title">接入多种聊天应用</div>
+        <div class="feature-card-desc">Telegram、WhatsApp、Discord、Signal、iMessage 都可以作为控制入口</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🤖</div>
+        <div class="feature-card-title">支持多种 AI 模型</div>
+        <div class="feature-card-desc">Claude、GPT、Gemini、DeepSeek、本地 Ollama 均可接入</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">⏰</div>
+        <div class="feature-card-title">定时自动执行</div>
+        <div class="feature-card-desc">你睡觉时它也能按计划执行任务，不需要你手动触发</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🛠️</div>
+        <div class="feature-card-title">可扩展技能（Skill）</div>
+        <div class="feature-card-desc">社区提供大量 SKILL.md 模板，一键赋予 AI 新能力</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📁</div>
+        <div class="feature-card-title">本地存储记忆</div>
+        <div class="feature-card-desc">所有对话记忆存在你自己机器的 Markdown 文件里，完全私有</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🌐</div>
+        <div class="feature-card-title">网页控制面板</div>
+        <div class="feature-card-desc">就是你现在看到的这个界面，可以管理所有配置和状态</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🗺️ 整体结构速览</div>
+    <div class="section-desc">左侧导航对应的模块关系</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>模块</th><th>比喻</th><th>核心用途</th></tr>
+        <tr><td><strong>控制 → 概览</strong></td><td>仪表盘</td><td>看系统状态，确认网关是否在线</td></tr>
+        <tr><td><strong>控制 → 频道</strong></td><td>插线板</td><td>把聊天 App（Telegram等）连进来</td></tr>
+        <tr><td><strong>代理</strong></td><td>员工档案</td><td>配置 AI 的人设、权限、使用什么模型</td></tr>
+        <tr><td><strong>技能</strong></td><td>工具箱</td><td>给 AI 扩展新能力</td></tr>
+        <tr><td><strong>设置 → 配置</strong></td><td>系统设置</td><td>改 API Key、模型等底层配置</td></tr>
+        <tr><td><strong>定时任务</strong></td><td>闹钟</td><td>让 AI 定时自动做事</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- API KEY -->
+<div class="page" id="page-apikey">
+  <div class="hero">
+    <div class="badge">🔑 必读</div>
+    <h1>配置 API Key</h1>
+    <p>OpenClaw 本身不提供 AI 能力，它是一个框架。你必须配置至少一个大模型提供商的 API Key，它才能正常工作。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📋 支持的模型提供商</div>
+    <div class="section-desc">选一个你有账号的即可，新手推荐 Anthropic（Claude）或 OpenAI</div>
+    <div class="pills">
+      <span class="pill pill-red">🟠 Anthropic (Claude)</span>
+      <span class="pill pill-green">🟢 OpenAI (GPT)</span>
+      <span class="pill pill-blue">🔵 Google (Gemini)</span>
+      <span class="pill pill-purple">🟣 OpenRouter（多合一）</span>
+      <span class="pill pill-orange">🟡 DeepSeek</span>
+      <span class="pill pill-blue">⚪ Ollama（本地免费）</span>
+    </div>
+    <div class="info-block tip">
+      <span>💡</span>
+      <span><strong>推荐新手用 OpenRouter</strong>：一个 Key 可以访问几乎所有模型，不用每家都注册。注册地址：openrouter.ai</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🛠️ 方法一：编辑 .env 文件（最简单）</div>
+    <div class="section-desc">适合新手，直接编辑配置文件</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">找到配置文件位置</div>
+          <div class="step-desc">文件在你运行 OpenClaw 的机器上，路径为 <code>~/.openclaw/.env</code>（Linux/Mac）或 <code>C:\Users\你的名字\.openclaw\.env</code>（Windows）</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">用文本编辑器打开，填入你的 Key</div>
+          <div class="code-block"><code><span class="comment"># Anthropic (Claude)</span>
+<span class="key">ANTHROPIC_API_KEY</span>=<span class="str">sk-ant-xxxxxxxxxxxxxxxxxx</span>
+
+<span class="comment"># OpenAI (GPT)</span>
+<span class="key">OPENAI_API_KEY</span>=<span class="str">sk-xxxxxxxxxxxxxxxxxx</span>
+
+<span class="comment"># Google (Gemini)</span>
+<span class="key">GOOGLE_API_KEY</span>=<span class="str">AIxxxxxxxxxxxxxxxxxx</span>
+
+<span class="comment"># OpenRouter（推荐，一个key访问所有模型）</span>
+<span class="key">OPENROUTER_API_KEY</span>=<span class="str">sk-or-xxxxxxxxxxxxxxxxxx</span></code></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">保存文件，重启 OpenClaw</div>
+          <div class="step-desc">重启后 Key 生效。在概览页看到状态为"正常"即成功。</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-block danger">
+      <span>⚠️</span>
+      <span><strong>安全提示</strong>：不要把 .env 文件上传到 GitHub！里面是你的私钥，泄露会被盗刷费用。</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🖥️ 方法二：通过控制面板（Dashboard）配置</div>
+    <div class="section-desc">在网页界面里直接编辑配置文件</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">打开左侧导航 → 设置 → 配置</div>
+          <div class="step-desc">进入配置页面，里面有一个 JSON 编辑器</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">在 models.providers 字段填入 Key</div>
+          <div class="code-block"><code>{
+  <span class="key">"models"</span>: {
+    <span class="key">"providers"</span>: {
+      <span class="key">"anthropic"</span>: {
+        <span class="key">"apiKey"</span>: <span class="str">"sk-ant-你的key"</span>
+      },
+      <span class="key">"openai"</span>: {
+        <span class="key">"apiKey"</span>: <span class="str">"sk-你的key"</span>
+      }
+    }
+  }
+}</code></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">点击右上角 Save → Apply</div>
+          <div class="step-desc">保存后配置立即生效</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">💻 方法三：命令行一键配置</div>
+    <div class="section-desc">最快的方式，适合熟悉终端操作的用户</div>
+    <div class="code-block"><code><span class="comment"># 运行引导向导（会一步一步问你填什么）</span>
+openclaw onboard
+
+<span class="comment"># 或者直接指定 provider 和 key</span>
+openclaw onboard --auth-choice apiKey --token-provider anthropic --token <span class="str">"sk-ant-你的key"</span></code></div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="page" id="page-overview">
+  <div class="hero">
+    <div class="badge">📊 控制 → 概览</div>
+    <h1>概览页面详解</h1>
+    <p>系统的总健康仪表盘，可以快速判断 OpenClaw 是否在正常运行。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🌐 网关访问区域</div>
+    <div class="section-desc">仪表板连接的位置及其身份验证方式</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>字段</th><th>含义</th><th>示例值</th></tr>
+        <tr><td><strong>WebSocket URL</strong></td><td>控制面板连接 OpenClaw 后端的地址。本地部署显示 127.0.0.1，远程服务器会显示公网IP</td><td>ws://127.0.0.1:18789</td></tr>
+        <tr><td><strong>网关令牌</strong></td><td>访问密码（Token），防止他人连接你的网关</td><td>••••• （隐藏显示）</td></tr>
+        <tr><td><strong>密码</strong></td><td>系统级共享密码，一般留空</td><td>system or shared password</td></tr>
+        <tr><td><strong>默认会话密钥</strong></td><td>指定默认使用哪个 AI 代理</td><td>agent:main:main</td></tr>
+        <tr><td><strong>语言</strong></td><td>界面显示语言</td><td>简体中文</td></tr>
+      </table>
+    </div>
+    <div class="info-block info">
+      <span>💡</span>
+      <span>点击 <strong>连接</strong> 按钮才会让修改后的配置生效。改完记得点。</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📸 快照区域</div>
+    <div class="section-desc">最新的网关握手信息，实时反映系统状态</div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">🟢</div>
+        <div class="feature-card-title">状态</div>
+        <div class="feature-card-desc"><strong>正常</strong> = 一切运行良好<br>如果显示红色/异常，说明网关可能崩了，需重启服务</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">⏱️</div>
+        <div class="feature-card-title">运行时间</div>
+        <div class="feature-card-desc">服务已连续运行多久。越长说明越稳定，重启后会清零</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔄</div>
+        <div class="feature-card-title">刻度间隔</div>
+        <div class="feature-card-desc">系统心跳检测的频率，默认 30s 检查一次存活状态</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📡</div>
+        <div class="feature-card-title">最后频道刷新</div>
+        <div class="feature-card-desc">上次与 Telegram/WhatsApp 等频道同步的时间。"just now" = 正常</div>
+      </div>
+    </div>
+    <div class="info-block warn">
+      <span>⚠️</span>
+      <span>如果"最后频道刷新"显示很久以前，说明消息可能推送有延迟，检查频道连接是否正常。</span>
+    </div>
+  </div>
+</div>
+
+<!-- CHANNELS -->
+<div class="page" id="page-channels">
+  <div class="hero">
+    <div class="badge">📡 控制 → 频道</div>
+    <h1>频道（Channels）</h1>
+    <p>把各种聊天 App 接入 OpenClaw，频道就是你和 AI 之间的"传话筒"。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🔌 支持的频道类型</div>
+    <div class="section-desc">每种频道对应一种接入方式</div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">✈️</div>
+        <div class="feature-card-title">Telegram</div>
+        <div class="feature-card-desc">最稳定的接入方式，注册 Bot 获得 Token 后粘贴进来即可</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">💚</div>
+        <div class="feature-card-title">WhatsApp</div>
+        <div class="feature-card-desc">扫描二维码绑定手机号，之后直接发消息给 AI</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🎮</div>
+        <div class="feature-card-title">Discord</div>
+        <div class="feature-card-desc">创建 Bot 并邀请到服务器，可以在服务器频道里和 AI 交互</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📱</div>
+        <div class="feature-card-title">Signal</div>
+        <div class="feature-card-desc">强加密通信，注重隐私保护时使用</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🍎</div>
+        <div class="feature-card-title">iMessage</div>
+        <div class="feature-card-desc">仅限 Mac 设备，可通过 Apple 短信生态接入</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">➕ 如何添加 Telegram 频道（举例）</div>
+    <div class="section-desc">最推荐新手的接入方式</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">在 Telegram 搜索 @BotFather</div>
+          <div class="step-desc">发送 /newbot 创建机器人，BotFather 会给你一串 Token（格式如 123456:ABCdef...）</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">在频道页面点"添加频道"选 Telegram</div>
+          <div class="step-desc">把 Token 粘贴进去，填写频道名称</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">点击连接/保存</div>
+          <div class="step-desc">成功后在 Telegram 找到你的 Bot 发消息，AI 就会回复了</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INSTANCES -->
+<div class="page" id="page-instances">
+  <div class="hero">
+    <div class="badge">⚡ 控制 → 实例</div>
+    <h1>实例（Instances）</h1>
+    <p>显示当前所有"活跃连接"的来源，帮助你了解有哪些设备或客户端正在连接你的 OpenClaw。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📡 已连接实例</div>
+    <div class="section-desc">来自网关和客户端的存在信标（Presence Beacon）</div>
+    <div class="info-block info">
+      <span>ℹ️</span>
+      <span><strong>存在信标</strong>是技术术语，简单说就是"心跳包"——每个连接的客户端会定期发信号证明自己还在线，这里列出所有发过信号的连接。</span>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">🌐</div>
+        <div class="feature-card-title">网关实例</div>
+        <div class="feature-card-desc">OpenClaw 服务本身的连接，每次启动会生成一个</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">💻</div>
+        <div class="feature-card-title">客户端实例</div>
+        <div class="feature-card-desc">打开了控制面板网页的浏览器窗口，每个标签页算一个</div>
+      </div>
+    </div>
+    <p style="margin-top:12px;">这个页面主要用于<strong>诊断</strong>：如果你的命令没被响应，来这里看看服务是否还在线。</p>
+  </div>
+</div>
+
+<!-- SESSIONS -->
+<div class="page" id="page-sessions">
+  <div class="hero">
+    <div class="badge">💬 控制 → 会话</div>
+    <h1>会话（Sessions）</h1>
+    <p>统计和管理所有历史对话记录，类似聊天记录的管理中心。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📂 会话页面功能</div>
+    <div class="section-desc">每一次与 AI 的对话都会生成一条会话记录</div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">📋</div>
+        <div class="feature-card-title">查看历史对话</div>
+        <div class="feature-card-desc">可以翻看过去和 AI 聊过什么内容</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🗑️</div>
+        <div class="feature-card-title">清理会话</div>
+        <div class="feature-card-desc">删除不需要的历史记录，释放存储空间</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔍</div>
+        <div class="feature-card-title">按频道过滤</div>
+        <div class="feature-card-desc">可以筛选某个频道（如 Telegram）的对话记录</div>
+      </div>
+    </div>
+    <div class="info-block tip">
+      <span>💡</span>
+      <span>OpenClaw 的记忆默认存在本地 Markdown 文件，这里是它的可视化界面。</span>
+    </div>
+  </div>
+</div>
+
+<!-- USAGE -->
+<div class="page" id="page-usage">
+  <div class="hero">
+    <div class="badge">📈 控制 → 使用情况</div>
+    <h1>使用情况（Usage）</h1>
+    <p>实时监控 Token 消耗，帮你控制 API 花费。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">💰 什么是 Token？</div>
+    <div class="section-desc">理解 Token 才能读懂这个页面</div>
+    <div class="info-block info">
+      <span>ℹ️</span>
+      <span>Token 是 AI 模型计费的基本单位，大约 1 个 Token = 0.75 个英文单词，或 0.5 个汉字。你调用 AI 的每次对话，都会消耗输入 Token（你说的）和输出 Token（AI 回的），API 按 Token 数量收费。</span>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">📥</div>
+        <div class="feature-card-title">输入 Token</div>
+        <div class="feature-card-desc">你发给 AI 的内容（问题+历史消息）消耗的 Token</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📤</div>
+        <div class="feature-card-title">输出 Token</div>
+        <div class="feature-card-desc">AI 回复你的内容消耗的 Token，通常比输入贵</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📊</div>
+        <div class="feature-card-title">用量图表</div>
+        <div class="feature-card-desc">按时间展示消耗趋势，方便发现异常消耗</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CRON -->
+<div class="page" id="page-cron">
+  <div class="hero">
+    <div class="badge">⏰ 控制 → 定时任务</div>
+    <h1>定时任务（Scheduled Tasks）</h1>
+    <p>让 AI 定时自动执行任务，无需你手动触发。比如：每天早上 8 点汇报天气、每周一发摘要报告。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">➕ 新建定时任务</div>
+    <div class="section-desc">操作步骤</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">点击"新建任务"按钮</div>
+          <div class="step-desc">在定时任务页面右上角找到添加按钮</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">填写任务名称和触发时间</div>
+          <div class="step-desc">时间使用 Cron 格式，例如 <code>0 8 * * *</code> 表示每天早上 8:00</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">填写要 AI 执行的任务指令</div>
+          <div class="step-desc">比如"发送今日天气预报到 Telegram"</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">保存任务</div>
+          <div class="step-desc">任务会在设定时间自动触发，可以随时编辑或删除</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-block tip">
+      <span>💡</span>
+      <span>不懂 Cron 格式？可以在 <strong>crontab.guru</strong> 网站上用图形界面生成时间表达式。</span>
+    </div>
+  </div>
+</div>
+
+<!-- AGENTS -->
+<div class="page" id="page-agents">
+  <div class="hero">
+    <div class="badge">🤖 代理模块</div>
+    <h1>代理（Agents）</h1>
+    <p>代理是 OpenClaw 的"AI员工"，每个代理有自己的人设（SOUL.md）、权限和使用的模型。你可以有多个代理，分别做不同的事。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📁 代理子菜单说明</div>
+    <div class="section-desc">代理模块包含多个子页面</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>子菜单</th><th>功能</th></tr>
+        <tr><td><strong>概述</strong></td><td>显示代理的工作区路径（文件存在哪里）和身份元数据（名字、描述等）</td></tr>
+        <tr><td><strong>文件</strong></td><td>代理的记忆文件、配置文件浏览器，可以直接查看/编辑代理的 Markdown 记忆</td></tr>
+        <tr><td><strong>工具</strong></td><td>该代理可以使用的工具列表（如搜索、读写文件、发邮件等）</td></tr>
+        <tr><td><strong>技能</strong></td><td>该代理已加载的技能（Skill）列表</td></tr>
+        <tr><td><strong>频道</strong></td><td>该代理绑定的聊天频道，决定在哪个 App 里和它对话</td></tr>
+        <tr><td><strong>定时任务</strong></td><td>属于该代理的定时任务</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🧬 SOUL.md 是什么？</div>
+    <div class="section-desc">代理的灵魂配置文件</div>
+    <div class="info-block info">
+      <span>ℹ️</span>
+      <span>每个代理都有一个 SOUL.md 文件，这是它的"系统提示词"，决定了 AI 的名字、性格、职责范围、使用规则等。修改 SOUL.md 就是在给 AI 换"人设"。</span>
+    </div>
+    <div class="code-block"><code><span class="comment"># SOUL.md 示例</span>
+<span class="key">name</span>: <span class="str">小助手</span>
+<span class="key">description</span>: <span class="str">一个帮助处理日常工作的 AI 助手</span>
+
+你是一个专业的工作助理，负责：
+- 每天早上汇报待办事项
+- 回答用户的技术问题
+- 管理日程安排
+
+请用简洁、专业的语气回复。</code></div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="page" id="page-skills">
+  <div class="hero">
+    <div class="badge">⚙️ 代理 → 技能</div>
+    <h1>技能（Skills）</h1>
+    <p>技能是给 AI 扩展能力的插件，每个 SKILL.md 文件定义一种特定能力。就像给员工报了一门培训课。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📦 技能列表</div>
+    <div class="section-desc">系统当前已安装的所有技能</div>
+    <div class="info-block info">
+      <span>ℹ️</span>
+      <span>这里显示的是 OpenClaw 目前拥有的所有 SKILL.md 文件。每个技能有名称、描述和触发条件。AI 在接到任务时，会自动判断要不要调用某个技能。</span>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">🌐</div>
+        <div class="feature-card-title">Web 搜索技能</div>
+        <div class="feature-card-desc">让 AI 可以实时搜索互联网信息</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📄</div>
+        <div class="feature-card-title">文档处理技能</div>
+        <div class="feature-card-desc">读写 Word、PDF、Excel 等文件</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📅</div>
+        <div class="feature-card-title">日历技能</div>
+        <div class="feature-card-desc">接入 Google Calendar 管理日程</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">💻</div>
+        <div class="feature-card-title">代码执行技能</div>
+        <div class="feature-card-desc">让 AI 可以在服务器上运行代码</div>
+      </div>
+    </div>
+    <div class="info-block tip">
+      <span>💡</span>
+      <span>想安装新技能？去 GitHub 搜索 <strong>awesome-openclaw-agents</strong>，里面有 180+ 社区贡献的技能模板。</span>
+    </div>
+  </div>
+</div>
+
+<!-- NODES -->
+<div class="page" id="page-nodes">
+  <div class="hero">
+    <div class="badge">🔐 代理 → 节点</div>
+    <h1>节点（Nodes）</h1>
+    <p>安全性和权限配置中心，控制哪些连接可以被信任，防止未授权访问。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🛡️ 节点功能说明</div>
+    <div class="section-desc">主要配置项</div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">🌐</div>
+        <div class="feature-card-title">网关配置</div>
+        <div class="feature-card-desc">配置 OpenClaw 对外暴露的端口和访问地址，决定谁能连进来</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔒</div>
+        <div class="feature-card-title">安全模式</div>
+        <div class="feature-card-desc">开启后只有持有令牌的客户端才能连接，防止未授权访问</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📋</div>
+        <div class="feature-card-title">节点白名单</div>
+        <div class="feature-card-desc">指定允许连接的 IP 地址或设备，精细化权限管理</div>
+      </div>
+    </div>
+    <div class="info-block warn">
+      <span>⚠️</span>
+      <span>如果你把 OpenClaw 部署在公网服务器上，<strong>务必开启安全模式并设置强密码</strong>，否则任何人都可能连接并使用你的 AI（消耗你的 API 费用）。</span>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIG -->
+<div class="page" id="page-config">
+  <div class="hero">
+    <div class="badge">🛠️ 设置 → 配置</div>
+    <h1>配置（Configuration）</h1>
+    <p>系统层级的底层设置，包括模型配置、环境变量、版本更新等。这是最重要的设置页面。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📝 配置页面的 Tab 说明</div>
+    <div class="section-desc">配置页面通常有多个选项卡</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>选项卡</th><th>功能</th><th>典型操作</th></tr>
+        <tr><td><strong>Settings</strong></td><td>核心配置 JSON 编辑器，包含模型、代理、频道等全局设置</td><td>修改 API Key、更换模型</td></tr>
+        <tr><td><strong>Environment</strong></td><td>环境变量管理，类似 .env 文件的可视化界面</td><td>填入 ANTHROPIC_API_KEY 等</td></tr>
+        <tr><td><strong>Updates</strong></td><td>检查并更新 OpenClaw 版本</td><td>点击检查更新、安装新版本</td></tr>
+      </table>
+    </div>
+    <div class="info-block danger">
+      <span>⚠️</span>
+      <span>修改 Settings JSON 时要小心，格式错误会导致服务启动失败。建议改之前先备份当前配置。</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🔄 更换模型</div>
+    <div class="section-desc">切换 AI 使用的模型（不同模型能力和价格不同）</div>
+    <div class="code-block"><code>{
+  <span class="key">"agents"</span>: {
+    <span class="key">"defaults"</span>: {
+      <span class="key">"model"</span>: <span class="str">"anthropic/claude-sonnet-4-20250514"</span>,
+      <span class="comment">// 或者换成 OpenAI</span>
+      <span class="key">"model"</span>: <span class="str">"openai/gpt-4o"</span>,
+      <span class="comment">// 或者 OpenRouter（推荐）</span>
+      <span class="key">"model"</span>: <span class="str">"openrouter/anthropic/claude-sonnet-4"</span>
+    }
+  }
+}</code></div>
+  </div>
+</div>
+
+<!-- COMM -->
+<div class="page" id="page-comm">
+  <div class="hero">
+    <div class="badge">📨 设置 → 通信</div>
+    <h1>通信（Communication）</h1>
+    <p>配置 OpenClaw 如何通过外部渠道发送通知和消息，是频道的底层配置层。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📡 通信 vs 频道的区别</div>
+    <div class="section-desc">两者的关系容易混淆</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>模块</th><th>定位</th><th>类比</th></tr>
+        <tr><td><strong>频道（控制→频道）</strong></td><td>面向用户的接入入口配置，绑定具体的 Bot Token 等</td><td>插座</td></tr>
+        <tr><td><strong>通信（设置→通信）</strong></td><td>底层通信协议配置，如消息格式、重试策略、通知方式等</td><td>电线</td></tr>
+      </table>
+    </div>
+    <div class="info-block info">
+      <span>ℹ️</span>
+      <span>大多数用户不需要修改通信页面，保持默认即可。只有在自定义消息推送策略或接入特殊渠道时才需要配置。</span>
+    </div>
+  </div>
+</div>
+
+<!-- APPEARANCE -->
+<div class="page" id="page-appearance">
+  <div class="hero">
+    <div class="badge">🎨 设置 → 外观与设置</div>
+    <h1>外观与设置（Appearance）</h1>
+    <p>修改控制面板的视觉风格，纯粹的界面美化，不影响 AI 功能。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🎨 可配置的外观选项</div>
+    <div class="section-desc">如图2所示的配置项</div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">🖌️</div>
+        <div class="feature-card-title">Theme（主题）</div>
+        <div class="feature-card-desc"><strong>Claw</strong>（默认红色）、<strong>Knot</strong>（绳结风）、<strong>Dash</strong>（简洁风）三种主题可选</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔘</div>
+        <div class="feature-card-title">Roundness（圆角）</div>
+        <div class="feature-card-desc">调整整体界面的圆角程度，从方形到完全圆润都可以</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🌙</div>
+        <div class="feature-card-title">深色/浅色模式</div>
+        <div class="feature-card-desc">右上角太阳/月亮图标可以切换</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📐</div>
+        <div class="feature-card-title">Connection</div>
+        <div class="feature-card-desc">连接相关的界面显示设置</div>
+      </div>
+    </div>
+    <div class="info-block tip">
+      <span>💡</span>
+      <span>修改后点击右上角 <strong>Save</strong> 保存，<strong>Apply</strong> 立即应用。不喜欢随时可以点 <strong>Reload</strong> 恢复。</span>
+    </div>
+  </div>
+</div>
+
+<!-- AUTO -->
+<div class="page" id="page-auto">
+  <div class="hero">
+    <div class="badge">🔄 设置 → 自动化</div>
+    <h1>自动化（Automation）</h1>
+    <p>比定时任务更高级的自动化规则配置，可以基于事件触发（而不只是时间触发）。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">⚡ 自动化 vs 定时任务</div>
+    <div class="section-desc">两种自动化方式的区别</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>类型</th><th>触发方式</th><th>示例</th></tr>
+        <tr><td><strong>定时任务（Cron）</strong></td><td>按固定时间触发</td><td>每天早 8 点发报告</td></tr>
+        <tr><td><strong>自动化（Automation）</strong></td><td>按事件触发</td><td>收到邮件时 → 自动摘要并发 Telegram</td></tr>
+      </table>
+    </div>
+    <div class="info-block info">
+      <span>ℹ️</span>
+      <span>自动化功能需要配合相应的工具和频道才能使用，是进阶功能。新手先掌握定时任务即可。</span>
+    </div>
+  </div>
+</div>
+
+<!-- INFRA -->
+<div class="page" id="page-infra">
+  <div class="hero">
+    <div class="badge">🏗️ 设置 → 基础设施 / AI与代理</div>
+    <h1>基础设施 & AI与代理</h1>
+    <p>系统底层运行参数配置，以及 AI 模型的高级配置项。一般用户很少需要动这里。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🏗️ 基础设施（Infrastructure）</div>
+    <div class="section-desc">控制 OpenClaw 的运行环境配置</div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">🌐</div>
+        <div class="feature-card-title">网络配置</div>
+        <div class="feature-card-desc">监听端口、代理设置、防火墙规则等</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📦</div>
+        <div class="feature-card-title">存储配置</div>
+        <div class="feature-card-desc">记忆文件存储路径、日志路径等</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔧</div>
+        <div class="feature-card-title">性能参数</div>
+        <div class="feature-card-desc">并发限制、超时时间、重试次数等</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🤖 AI与代理（AI & Agents）</div>
+    <div class="section-desc">高级模型配置，这里也可以修改 API Key</div>
+    <div class="info-block tip">
+      <span>💡</span>
+      <span><strong>API Key 也可以在这里配置！</strong>找到 "providers" 或 "apiKey" 相关字段，填入你的密钥后保存即可。</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>配置项</th><th>说明</th></tr>
+        <tr><td><strong>模型提供商（providers）</strong></td><td>配置各 AI 厂商的 API Key，这里是统一管理的入口</td></tr>
+        <tr><td><strong>默认模型（default model）</strong></td><td>所有代理默认使用的 AI 模型</td></tr>
+        <tr><td><strong>Token 限制</strong></td><td>单次对话最多使用多少 Token，防止超额消费</td></tr>
+        <tr><td><strong>温度（temperature）</strong></td><td>控制 AI 创造力，0=保守固定，1=发散随机</td></tr>
+        <tr><td><strong>备用模型（fallback）</strong></td><td>主模型失败时自动切换到备用模型</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+function goto(id) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  
+  // Show target
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  
+  // Mark nav
+  document.querySelectorAll('.nav-item').forEach(item => {
+    if (item.getAttribute('onclick') && item.getAttribute('onclick').includes("'" + id + "'")) {
+      item.classList.add('active');
+    }
+  });
+  
+  // Scroll to top
+  document.querySelector('.main').scrollTop = 0;
+}
+</script>
+</body>
+</html>
