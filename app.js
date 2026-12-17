@@ -141,79 +141,98 @@ const I18N = {
     nav_work: "Work",
     nav_oss: "Open Source",
     nav_principles: "Principles",
-    nav_guides: "Guides",
+    nav_guides: "Archive",
     eyebrow: "ENGINEER · PLUTO TECHNOLOGY CO., LTD",
     hero_title_1: "Building deterministic ",
-    hero_title_accent: "context infrastructure",
-    hero_title_2: " for LLM agents.",
-    hero_sub: "I'm William Echo (@qinghuanandejiangshi), a software engineer working on AI agent runtimes, lifecycle-aware context compilation, and developer tooling across Python, Rust, TypeScript, and C++.",
-    cta_primary: "Explore CtxTTL-OSS ↗",
+    hero_title_accent: "agent compilers",
+    hero_title_2: " for the real web & long-running state.",
+    hero_sub: "I'm William Echo (@qinghuanandejiangshi), a software engineer building deterministic AI agent infrastructure — compiling live Chrome sessions into $0-token skills (WebFossil) and active state into bounded requests (CtxTTL).",
+    cta_primary: "Explore WebFossil ↗",
+    cta_ctxttl: "CtxTTL-OSS ↗",
     cta_secondary: "47 Merged PRs ↗",
     stat_prs: "Merged Upstream PRs",
     stat_repos: "Open-Source Repos",
     stat_langs: "Core Languages",
     stat_focus: "Primary Focus",
-    work_kicker: "01 · SELECTED WORK",
-    work_title: "Projects & Architecture",
-    work_desc: "Focused engineering tools built to eliminate runtime ambiguity and deployment friction.",
+    work_kicker: "01 · FLAGSHIP WORK",
+    work_title: "Deterministic Agent Compilers",
+    work_desc: "Two focused infrastructure compilers eliminating token burn, fragile scraping, and stale context in LLM agents.",
+    webfossil_desc: "Compile any logged-in Chrome tab into a deterministic $0-token skill — 23x–67x faster than AI sidebar browser agents. Zero Python runtime dependencies, Cloudflare/Akamai WAF shield, zero-rule 9-protocol unpacker, HTTP-200 auth-trap gate, $0-token drift self-healing, and a constant 2-tool MCP server.",
     ctxttl_desc: "Lifecycle-aware context middleware for long-running LLM agents. Explicitly tracks facts, decisions, constraints, and leases — compiling a deterministic, budget-bounded request from active state via OpenAI-compatible HTTP, MCP control plane, or Python port.",
-    hermes_desc: "Zero-friction Windows one-click installer and GUI launcher for Hermes Agent & WebUI, featuring offline air-gapped packaging, checkpoint-resumable setup, and domestic PyPI mirrors.",
-    statease_desc: "No-code desktop statistical analysis workbench for researchers — data cleaning, descriptive stats, t-test, ANOVA, regression, PCA, and publication-ready charts out of the box.",
     oss_kicker: "02 · OPEN SOURCE",
     oss_title: "Upstream Contributions",
     oss_desc: "47 merged PRs across 15 repositories — focused on agent runtimes, static analysis, security boundaries, and cross-platform CLI reliability.",
     oss_verify: "Verify on GitHub ↗",
     prin_kicker: "03 · ENGINEERING PRINCIPLES",
     prin_title: "How I Build",
-    p1_title: "State over Transcript",
-    p1_body: "A conversation log is an audit trail, not valid working state. Model lifecycles explicitly instead of hoping prompts resolve contradictions.",
+    p1_title: "Compile, Don't Re-Prompt",
+    p1_body: "Repeated vision/DOM browser loops and ever-growing transcripts burn tokens probabilistically. Compile workflows and active state into deterministic artifacts.",
     p2_title: "Fail Closed at Boundaries",
-    p2_body: "Validate schemas, enforce token budgets, guard symlinks and path escapes, and surface dropped calls rather than failing silently.",
-    p3_title: "Pragmatic Tooling",
-    p3_body: "Whether it is a Rust security scanner, a C++ code indexer, or a one-click Windows installer, great tools compress complexity to zero.",
-    guides_kicker: "04 · ARCHIVED NOTES",
-    guides_title: "Guides & Field Notes",
+    p2_body: "Separate HTTP-200 auth traps from schema drift, enforce token budgets, guard WAF TLS postures, and surface dropped calls rather than failing silently.",
+    p3_title: "Zero-Friction Primitives",
+    p3_body: "Zero runtime dependencies, constant 2-tool MCP servers (<250 tokens), and direct daily-Chrome CDP attachment — ship tools that disappear into workflows.",
+    guides_kicker: "04 · ARCHIVE & UTILITIES",
+    guides_title: "Guides & Earlier Tools",
+    statease_short: "No-code desktop statistical analysis workbench for researchers (t-test, ANOVA, regression, PCA).",
+    hermes_short: "Zero-friction Windows one-click installer and GUI launcher for Hermes Agent & WebUI.",
     guide_openclaw_title: "OpenClaw Getting Started Guide (中文)",
     guide_openclaw_sub: "Archived step-by-step beginner handbook for installing and configuring OpenClaw."
   },
   zh: {
-    nav_work: "精选项目",
+    nav_work: "旗舰项目",
     nav_oss: "开源贡献",
     nav_principles: "工程理念",
-    nav_guides: "文档归档",
+    nav_guides: "工具与归档",
     eyebrow: "工程师 · PLUTO TECHNOLOGY CO., LTD",
     hero_title_1: "构建面向 LLM Agent 的",
-    hero_title_accent: "确定性上下文基础设施",
-    hero_title_2: "与开发者工具链。",
-    hero_sub: "我是 William Echo（@qinghuanandejiangshi），专注于 AI Agent 运行时、上下文生命周期编译与工程可靠性工具，日常使用 Python、Rust、TypeScript 与 C++。",
-    cta_primary: "查看 CtxTTL-OSS ↗",
+    hero_title_accent: "确定性编译器",
+    hero_title_2: "——覆盖真实网页技能与长周期状态。",
+    hero_sub: "我是 William Echo（@qinghuanandejiangshi），专注于确定性 AI Agent 基础设施：将已登录 Chrome 标签页编译为零 Token 技能（WebFossil），将长周期上下文状态编译为预算有界请求（CtxTTL）。",
+    cta_primary: "查看 WebFossil ↗",
+    cta_ctxttl: "CtxTTL-OSS ↗",
     cta_secondary: "47 个已合并 PR ↗",
     stat_prs: "已合并上游 PR",
     stat_repos: "贡献开源仓库",
     stat_langs: "核心工程语言",
     stat_focus: "核心技术方向",
-    work_kicker: "01 · SELECTED WORK",
-    work_title: "精选原创项目",
-    work_desc: "聚焦长周期 Agent 上下文确定性编译与零摩擦开发者/科研工具。",
+    work_kicker: "01 · FLAGSHIP WORK",
+    work_title: "旗舰原创项目",
+    work_desc: "两个直击 Agent 核心痛点的确定性基础设施编译器：解决 Web 交互高延迟/高 Token 消耗与长周期上下文污染。",
+    webfossil_desc: "将任意已登录 Chrome 页面编译为确定性零 Token 技能，比内置 AI 侧边栏浏览器快 23x–67x。零 Python 运行时依赖，内置 Cloudflare/Akamai WAF 护盾、零规则 9 协议解包器、HTTP-200 登录陷阱门控、零 Token 改版自愈与恒定 2 工具 MCP Server。",
     ctxttl_desc: "面向长周期 LLM Agent 的上下文生命周期中间件。对事实、决策、约束与临时指令建模显式生命周期，在严格 Token 预算下编译确定性模型请求，支持 OpenAI 兼容协议、MCP 控制面与 Python 端口。",
-    hermes_desc: "面向非技术用户的 Hermes Agent & WebUI Windows 一键安装与可视化启动工具包，支持离线打包、断点续装、GUI 密钥配置与国内镜像加速。",
-    statease_desc: "面向科研人员与学生的轻量级零代码桌面统计分析工作台，开箱支持数据清洗、描述统计、T 检验、方差分析、回归分析、PCA 与图表可视化。",
     oss_kicker: "02 · OPEN SOURCE",
     oss_title: "开源社区贡献矩阵",
     oss_desc: "累计向 15 个开源项目合并 47 个 PR，聚焦 Agent 运行时可靠性、静态分析、安全边界与跨平台 CLI 体验。",
     oss_verify: "在 GitHub 核验全部 PR ↗",
     prin_kicker: "03 · ENGINEERING PRINCIPLES",
     prin_title: "工程方法论",
-    p1_title: "状态优先于对话流水",
-    p1_body: "历史聊天记录只是审计日志，而非有效工作状态。显式管理事实与约束的生命周期，而不是指望模型靠概率猜对最新决策。",
+    p1_title: "编译优先于反复提示",
+    p1_body: "重复的视觉/DOM 代理循环和不断膨胀的聊天记录都在用概率烧 Token。把稳定流程与有效工作状态编译为确定性产物。",
     p2_title: "边界处 Fail-Closed 防守",
-    p2_body: "在 Schema 校验、Token 预算、符号链接与路径边界做确定性拦截，明确暴露异常，绝不静默丢弃关键约束。",
-    p3_title: "务实的工程工具主义",
-    p3_body: "无论是 Rust 安全扫描器、C++ 上下文索引器还是 Windows 一键安装包，好的工具都应该把使用摩擦压缩到极致。",
-    guides_kicker: "04 · ARCHIVED NOTES",
-    guides_title: "文档与指南归档",
+    p2_body: "精确区分 HTTP-200 登录失效与页面改版漂移、严格守住 Token 预算与 WAF TLS 边界，绝不静默返回脏数据。",
+    p3_title: "极致低摩擦的基础原语",
+    p3_body: "零第三方运行时依赖、恒定 2 工具 MCP（<250 Token 开销）、零重登直连日常 Chrome —— 让工程工具无缝融入工作流。",
+    guides_kicker: "04 · ARCHIVE & UTILITIES",
+    guides_title: "早期工具与文档归档",
+    statease_short: "面向科研人员的轻量级零代码桌面统计分析工作台（T 检验、方差分析、回归与 PCA）。",
+    hermes_short: "Hermes Agent & WebUI 的 Windows 一键安装与可视化启动工具包。",
     guide_openclaw_title: "OpenClaw 小白使用说明",
     guide_openclaw_sub: "已归档的 OpenClaw 安装、配置与上手实践指南。"
+  }
+};
+
+const WF_DETAILS = {
+  l2: {
+    en: "67x faster · 0 tokens · reuses daily Chrome SSO/TLS + WAF shield + $0 drift heal",
+    zh: "提速 67x · 0 Token · 零重登复用日常 Chrome 会话与真 TLS，内置 WAF 护盾与零 Token 自愈"
+  },
+  l3: {
+    en: "15x faster · 0 tokens · pure Python 3.11+ stdlib HTTP for headless CI & cron",
+    zh: "提速 15x · 0 Token · 纯 Python 3.11+ 标准库无头执行，适合 CI 与定时任务"
+  },
+  sidebar: {
+    en: "Baseline: 18.00s + 54,013 tokens/page · isolated blank webview forces constant re-login",
+    zh: "对照组：18.00s + 54,013 Token/页 · 隔离沙箱每次强制重新登录与企业 SSO 验证"
   }
 };
 
@@ -245,6 +264,18 @@ const SIM_STATES = {
 let currentLang = localStorage.getItem("we_lang") || "en";
 let currentFilter = "all";
 let currentSim = "t37";
+let currentWf = "l2";
+
+function renderWfDetail(mode) {
+  currentWf = mode;
+  const el = document.getElementById("wf-detail");
+  if (el && WF_DETAILS[mode]) {
+    el.textContent = WF_DETAILS[mode][currentLang] || WF_DETAILS[mode].en;
+  }
+  document.querySelectorAll(".bench-item").forEach((item) => {
+    item.classList.toggle("active", item.dataset.wf === mode);
+  });
+}
 
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
@@ -265,6 +296,7 @@ function applyLang(lang) {
   const btn = document.getElementById("lang-toggle");
   if (btn) btn.textContent = lang === "en" ? "中文" : "EN";
   renderContributions();
+  renderWfDetail(currentWf);
 }
 
 function renderContributions() {
@@ -344,6 +376,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".sim-tab").forEach((tab) => {
     tab.addEventListener("click", () => renderSim(tab.dataset.step));
+  });
+
+  document.querySelectorAll(".bench-item").forEach((item) => {
+    item.addEventListener("click", () => renderWfDetail(item.dataset.wf));
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        renderWfDetail(item.dataset.wf);
+      }
+    });
   });
 
   // Subtle card spotlight effect

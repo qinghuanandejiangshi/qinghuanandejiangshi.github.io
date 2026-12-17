@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>William Echo — AI Agent Systems &amp; Developer Tooling</title>
-  <meta name="description" content="William Echo (@qinghuanandejiangshi) — Engineer at Pluto Technology Co., Ltd building lifecycle-aware LLM agent context infrastructure and open-source developer tools." />
+  <meta name="description" content="William Echo (@qinghuanandejiangshi) — Engineer at Pluto Technology Co., Ltd building WebFossil (deterministic $0-token web-skill compiler) and CtxTTL (lifecycle-aware LLM context compiler)." />
   <meta property="og:title" content="William Echo — AI Agent Systems &amp; Developer Tooling" />
-  <meta property="og:description" content="Building deterministic context infrastructure for LLM agents. 47 merged PRs across 15 upstream repositories." />
+  <meta property="og:description" content="Building deterministic compilers for LLM agents: WebFossil (23x-67x faster $0-token web skills) &amp; CtxTTL-OSS. 47 merged PRs across 15 upstream repositories." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,15 +50,16 @@
       </div>
 
       <h1 class="hero-title">
-        <span data-i18n="hero_title_1">Building deterministic </span><span class="gradient-text" data-i18n="hero_title_accent">context infrastructure</span><span data-i18n="hero_title_2"> for LLM agents.</span>
+        <span data-i18n="hero_title_1">Building deterministic </span><span class="gradient-text" data-i18n="hero_title_accent">agent compilers</span><span data-i18n="hero_title_2"> for the real web &amp; long-running state.</span>
       </h1>
 
       <p class="hero-sub" data-i18n="hero_sub">
-        I'm William Echo (@qinghuanandejiangshi), a software engineer working on AI agent runtimes, lifecycle-aware context compilation, and developer tooling across Python, Rust, TypeScript, and C++.
+        I'm William Echo (@qinghuanandejiangshi), a software engineer building deterministic AI agent infrastructure — compiling live Chrome sessions into $0-token skills (WebFossil) and active state into bounded requests (CtxTTL).
       </p>
 
       <div class="hero-cta-row">
-        <a class="btn btn-primary" href="https://github.com/qinghuanandejiangshi/CtxTTL-OSS" target="_blank" rel="noopener noreferrer" data-i18n="cta_primary">Explore CtxTTL-OSS ↗</a>
+        <a class="btn btn-primary" href="https://github.com/qinghuanandejiangshi/webfossil" target="_blank" rel="noopener noreferrer" data-i18n="cta_primary">Explore WebFossil ↗</a>
+        <a class="btn btn-secondary" href="https://github.com/qinghuanandejiangshi/CtxTTL-OSS" target="_blank" rel="noopener noreferrer" data-i18n="cta_ctxttl">CtxTTL-OSS ↗</a>
         <a class="btn btn-secondary" href="https://github.com/pulls?q=is%3Apr+author%3Aqinghuanandejiangshi+is%3Amerged" target="_blank" rel="noopener noreferrer" data-i18n="cta_secondary">47 Merged PRs ↗</a>
       </div>
 
@@ -93,11 +94,64 @@
       </div>
 
       <div class="bento-grid">
-        <!-- Featured CtxTTL-OSS -->
+        <!-- Flagship 01: WebFossil -->
         <article class="card card-featured">
           <div>
             <div class="card-meta">
-              <span class="badge badge-teal">FEATURED · PYTHON 3.11+</span>
+              <span class="badge badge-teal">FLAGSHIP 01 · PYTHON 3.11+ · 0 DEPS</span>
+              <span>MIT · MCP</span>
+            </div>
+            <a href="https://github.com/qinghuanandejiangshi/webfossil" target="_blank" rel="noopener noreferrer">
+              <h3 class="card-title">WebFossil <span class="arrow">↗</span></h3>
+            </a>
+            <p class="card-text" data-i18n="webfossil_desc">
+              Compile any logged-in Chrome tab into a deterministic $0-token skill — 23x–67x faster than AI sidebar browser agents. Zero Python runtime dependencies, Cloudflare/Akamai WAF shield, zero-rule 9-protocol unpacker, HTTP-200 auth-trap gate, $0-token drift self-healing, and a constant 2-tool MCP server.
+            </p>
+            <div class="tag-row">
+              <span class="tag">0 Runtime Deps</span>
+              <span class="tag">WAF Shield</span>
+              <span class="tag">$0 Drift Auto-Heal</span>
+              <span class="tag">2-Tool MCP (&lt;250 tok)</span>
+            </div>
+          </div>
+
+          <div class="sim-panel" aria-label="Interactive WebFossil measured benchmark comparison">
+            <div class="sim-header">
+              <span>BENCHMARK · 561 KB</span>
+              <span style="white-space: nowrap; color: var(--teal);">23x–67x FASTER</span>
+            </div>
+            <div class="sim-body" id="wf-bench">
+              <div class="bench-item active" data-wf="l2" role="button" tabindex="0">
+                <div class="bench-top">
+                  <strong>WebFossil L2 (Daily Chrome CDP)</strong>
+                  <span style="color: var(--teal); font-weight: 600;">0.27s · 0 tok</span>
+                </div>
+                <div class="bench-track"><div class="bench-fill fill-teal"></div></div>
+              </div>
+              <div class="bench-item sky" data-wf="l3" role="button" tabindex="0">
+                <div class="bench-top">
+                  <span>WebFossil L3 (Stdlib HTTP)</span>
+                  <span style="color: var(--sky);">1.17s · 0 tok</span>
+                </div>
+                <div class="bench-track"><div class="bench-fill fill-sky"></div></div>
+              </div>
+              <div class="bench-item warn" data-wf="sidebar" role="button" tabindex="0">
+                <div class="bench-top">
+                  <span>AI Sidebar Browser Agent</span>
+                  <span style="color: var(--rose);">18.00s · 54,013 tok</span>
+                </div>
+                <div class="bench-track"><div class="bench-fill fill-rose"></div></div>
+              </div>
+            </div>
+            <div id="wf-detail" class="sim-trace"></div>
+          </div>
+        </article>
+
+        <!-- Flagship 02: CtxTTL-OSS -->
+        <article class="card card-featured">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge-indigo">FLAGSHIP 02 · PYTHON 3.11+</span>
               <span>APACHE-2.0</span>
             </div>
             <a href="https://github.com/qinghuanandejiangshi/CtxTTL-OSS" target="_blank" rel="noopener noreferrer">
@@ -128,40 +182,6 @@
             <div id="sim-trace" class="sim-trace"></div>
           </div>
         </article>
-
-        <!-- Hermes-one-clink -->
-        <a class="card" href="https://github.com/qinghuanandejiangshi/Hermes-one-clink" target="_blank" rel="noopener noreferrer">
-          <div class="card-meta">
-            <span class="badge badge-indigo">POWERSHELL · WINDOWS</span>
-            <span>INSTALLER</span>
-          </div>
-          <h3 class="card-title">Hermes-one-clink <span class="arrow">↗</span></h3>
-          <p class="card-text" data-i18n="hermes_desc">
-            Zero-friction Windows one-click installer and GUI launcher for Hermes Agent &amp; WebUI, featuring offline air-gapped packaging, checkpoint-resumable setup, and domestic PyPI mirrors.
-          </p>
-          <div class="tag-row">
-            <span class="tag">Offline Packaging</span>
-            <span class="tag">Resumable Setup</span>
-            <span class="tag">GUI Config</span>
-          </div>
-        </a>
-
-        <!-- StatEase -->
-        <a class="card" href="https://github.com/qinghuanandejiangshi/StatEase" target="_blank" rel="noopener noreferrer">
-          <div class="card-meta">
-            <span class="badge badge-sky">PYTHON · DESKTOP</span>
-            <span>RESEARCH</span>
-          </div>
-          <h3 class="card-title">StatEase <span class="arrow">↗</span></h3>
-          <p class="card-text" data-i18n="statease_desc">
-            No-code desktop statistical analysis workbench for researchers — data cleaning, descriptive stats, t-test, ANOVA, regression, PCA, and publication-ready charts out of the box.
-          </p>
-          <div class="tag-row">
-            <span class="tag">Data Analysis</span>
-            <span class="tag">PCA &amp; ANOVA</span>
-            <span class="tag">No-Code UI</span>
-          </div>
-        </a>
       </div>
     </section>
 
@@ -224,31 +244,47 @@
       </div>
     </section>
 
-    <!-- Archived Guides -->
+    <!-- Archived Notes & Earlier Utilities -->
     <section id="guides">
       <div class="section-head">
         <div>
-          <div class="section-kicker" data-i18n="guides_kicker">04 · ARCHIVED NOTES</div>
-          <h2 class="section-title" data-i18n="guides_title">Guides &amp; Field Notes</h2>
+          <div class="section-kicker" data-i18n="guides_kicker">04 · ARCHIVE &amp; UTILITIES</div>
+          <h2 class="section-title" data-i18n="guides_title">Guides &amp; Earlier Tools</h2>
         </div>
       </div>
 
-      <a class="guide-card" href="./guides/openclaw/">
-        <div>
-          <div class="guide-title" data-i18n="guide_openclaw_title">OpenClaw Getting Started Guide (中文)</div>
-          <div class="guide-sub" data-i18n="guide_openclaw_sub">Archived step-by-step beginner handbook for installing and configuring OpenClaw.</div>
-        </div>
-        <span class="icon-btn">Open ↗</span>
-      </a>
+      <div class="archive-stack">
+        <a class="guide-card" href="https://github.com/qinghuanandejiangshi/StatEase" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="guide-title">StatEase <span style="color: var(--text-muted); font-weight: 400; font-size: 0.82rem;">· Python</span></div>
+            <div class="guide-sub" data-i18n="statease_short">No-code desktop statistical analysis workbench for researchers (t-test, ANOVA, regression, PCA).</div>
+          </div>
+          <span class="icon-btn">Repo ↗</span>
+        </a>
+        <a class="guide-card" href="https://github.com/qinghuanandejiangshi/Hermes-one-clink" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="guide-title">Hermes-one-clink <span style="color: var(--text-muted); font-weight: 400; font-size: 0.82rem;">· PowerShell</span></div>
+            <div class="guide-sub" data-i18n="hermes_short">Zero-friction Windows one-click installer and GUI launcher for Hermes Agent &amp; WebUI.</div>
+          </div>
+          <span class="icon-btn">Repo ↗</span>
+        </a>
+        <a class="guide-card" href="./guides/openclaw/">
+          <div>
+            <div class="guide-title" data-i18n="guide_openclaw_title">OpenClaw Getting Started Guide (中文)</div>
+            <div class="guide-sub" data-i18n="guide_openclaw_sub">Archived step-by-step beginner handbook for installing and configuring OpenClaw.</div>
+          </div>
+          <span class="icon-btn">Open ↗</span>
+        </a>
+      </div>
     </section>
 
     <footer class="site-footer">
       <div>© 2026 William Echo · Pluto Technology Co., Ltd</div>
       <div class="footer-links">
         <a href="https://github.com/qinghuanandejiangshi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/qinghuanandejiangshi/webfossil" target="_blank" rel="noopener noreferrer">WebFossil</a>
         <a href="https://github.com/qinghuanandejiangshi/CtxTTL-OSS" target="_blank" rel="noopener noreferrer">CtxTTL-OSS</a>
         <a href="https://github.com/pulls?q=is%3Apr+author%3Aqinghuanandejiangshi+is%3Amerged" target="_blank" rel="noopener noreferrer">Merged PRs</a>
-        <a href="https://github.com/pulls?q=is%3Apr+author%3Aqinghuanandejiangshi+is%3Aopen" target="_blank" rel="noopener noreferrer">Open PRs</a>
       </div>
     </footer>
   </main>
